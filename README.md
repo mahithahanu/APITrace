@@ -212,8 +212,8 @@ The repository includes a separate Express demo server for generating sample API
 Create a `.env` file inside `demo-server`:
 
 ```env
-PORT=3001
-TRACE_LITE_API_KEY=your_project_api_key
+PORT=5001
+TRACE_LITE_API_KEY=tl_live_78443a3e22c589904eb9df07c7136f3c8f8373733389de8cd6279a989c1ee57b
 TRACE_LITE_INGESTION_URL=http://localhost:5000/api/metrics/ingest
 ```
 
