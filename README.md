@@ -338,27 +338,26 @@ npm --prefix Frontend run build
 
 The verification script supports isolated SDK checks. Database-dependent checks require the configured local test database, as described in the script.
 
-Suggested screenshots:
+Screenshots and Demonstration
 
 1. Login and registration page.
+
+  <img width="880" height="405" alt="image" src="https://github.com/user-attachments/assets/97236829-be5a-4056-a7c8-0bb6c76e6b82" />
+
 2. Main dashboard showing API request statistics.
+   <img width="920" height="403" alt="image" src="https://github.com/user-attachments/assets/58682647-a697-4e05-bdce-820237fc1296" />
+
 3. Project management page.
+   <img width="930" height="389" alt="image" src="https://github.com/user-attachments/assets/310379ce-8314-497a-bd29-ab1247adfdd7" />
+
 4. Endpoint analytics.
+   <img width="921" height="388" alt="image" src="https://github.com/user-attachments/assets/bf81d97c-b575-42d8-ba1d-4c4e0df7c278" />
+
 5. API error monitoring.
+    <img width="930" height="403" alt="image" src="https://github.com/user-attachments/assets/dc797d33-f988-4ea9-a05c-7ed5fb3382d8" />
+
 6. Recent API activity.
-7. External Express application integrated with the TraceLite SDK.
-
-Example:
-
-```text
-screenshots/
-├── login.png
-├── dashboard.png
-├── projects.png
-├── endpoint-analytics.png
-├── errors.png
-└── recent-activity.png
-```
+    <img width="722" height="196" alt="image" src="https://github.com/user-attachments/assets/e8cccaf7-9a9a-4916-b600-ee90c1a38a2c" />
 
 ## AI Development Experience – Code0
 
