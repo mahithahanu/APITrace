@@ -1,121 +1,248 @@
-# TraceLite
+# TraceLite – Lightweight API Monitoring Platform
 
-TraceLite is a lightweight API monitoring application for developers. It collects request counts, response times, and HTTP errors from instrumented Express applications and presents project-scoped overview, analytics, and error views.
+TraceLite is a lightweight API monitoring platform that helps developers monitor HTTP requests from their Express applications. It collects request counts, response times, HTTP status codes and errors through a custom Express middleware SDK and presents the information through a project-based analytics dashboard.
 
-## Architecture
+Developers can create monitoring projects, integrate the TraceLite SDK into their applications and monitor API performance from a centralized dashboard.
 
-- **Frontend**: React and Vite application with authenticated dashboard routes, project management, analytics charts, errors, integration instructions, and account settings.
-- **Backend**: Express API with JWT account authentication, owner-scoped projects, API-key metric ingestion, and MongoDB-backed analytics.
-- **SDK**: Local CommonJS Express middleware at `SDK/expressMonitor.js`. The SDK submits metrics to the backend with the project's `x-api-key`.
-- **Demo server**: Express application with sample routes, instrumented by the local SDK.
-- **Database**: MongoDB accessed through Mongoose.
+## Live Demo
 
-## Technology
+- **Frontend:** [Add your Vercel deployment URL]
+- **Backend:** https://tracelite-backend-lecd.onrender.com
+- **Backend Health Check:** https://tracelite-backend-lecd.onrender.com/api/health
+- **GitHub Repository:** [Add your public repository URL]
 
-React, Vite, React Router, Axios, Recharts, Lucide React, plain CSS, Node.js, Express, Mongoose, MongoDB, JWT, and the local Express monitoring middleware.
+## Features
 
-## Project structure
+### Authentication and Project Management
+- User registration and login with JWT authentication.
+- Create and manage multiple monitoring projects.
+- Generate project-specific API keys.
+- Regenerate API keys when required.
+- Project-specific access control.
+
+### API Monitoring SDK
+- Express middleware for integrating TraceLite into external applications.
+- Captures HTTP method, route template, status code, response time and timestamp.
+- Sends monitoring metrics asynchronously to the TraceLite backend.
+- Supports monitoring successful and failed API requests.
+- Reporting failures do not interfere with the original application response.
+
+### Analytics Dashboard
+- Project-level request overview.
+- Endpoint and HTTP method analytics.
+- API error tracking with pagination.
+- Request timeline for different time periods.
+- Recent API activity.
+- Project-specific analytics.
+
+### Security
+- JWT-based authentication.
+- Project ownership validation.
+- Project-specific API key authentication for metric ingestion.
+- API keys are stored as SHA-256 hashes in the database.
+- Sensitive request headers and credentials are not included in monitoring metrics.
+
+## Application Architecture
+
+TraceLite follows a client-server architecture with a separate SDK that integrates with external Express applications.
+
+```text
+        External Express Application
+                    |
+                    v
+          TraceLite Express SDK
+                    |
+                    v
+          TraceLite Backend API
+                    |
+             API Key Validation
+                    |
+                    v
+               MongoDB
+                    |
+                    v
+           Analytics APIs
+                    |
+                    v
+           React Dashboard
+```
+
+### Main Components
+
+**Frontend**
+- React application built with Vite.
+- Authenticated dashboard and project management.
+- Analytics charts, endpoint information and error views.
+- Axios for backend API communication.
+
+**Backend**
+- Node.js and Express REST APIs.
+- JWT-based user authentication.
+- Project management and API key generation.
+- Metric ingestion and analytics processing.
+- MongoDB integration using Mongoose.
+
+**SDK**
+- Local Express monitoring middleware.
+- Captures request metrics from integrated Express applications.
+- Sends metrics to the TraceLite ingestion API using a project API key.
+
+**Database**
+- MongoDB stores users, projects and API metrics.
+
+## Technologies Used
+
+| Category | Technologies |
+|---|---|
+| Frontend | React, Vite, React Router |
+| Styling | CSS |
+| Charts | Recharts |
+| HTTP Client | Axios |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Authentication | JWT |
+| Security | API key hashing, bcrypt |
+| SDK | Custom Express middleware |
+| Testing | Postman, Node.js verification scripts |
+| Version Control | Git, GitHub |
+| Deployment | Render, Vercel |
+
+## Project Structure
 
 ```text
 APITrace/
 ├── Backend/
-│   ├── config/          # MongoDB connection
-│   ├── controllers/     # Authentication, project, metric, analytics handlers
-│   ├── middleware/      # JWT auth, API key validation, error handling
-│   ├── models/          # User, Project, Metric
-│   ├── routes/          # HTTP API routes
-│   ├── services/        # Analytics queries
-│   ├── test/            # Isolated end-to-end verification
-│   ├── utils/           # API key generation
+│   ├── config/          # Database configuration
+│   ├── controllers/     # Request handlers
+│   ├── middleware/      # Authentication and validation
+│   ├── models/          # Mongoose models
+│   ├── routes/          # Backend API routes
+│   ├── services/        # Analytics services
+│   ├── test/            # Verification scripts
+│   ├── utils/           # Utility functions
 │   ├── app.js
-│   └── server.js
+│   ├── server.js
+│   └── package.json
+│
 ├── Frontend/
-│   └── src/             # React app, pages, components, context and services
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── context/
+│   │   └── services/
+│   └── package.json
+│
 ├── SDK/
 │   └── expressMonitor.js
+│
 └── demo-server/
-    └── index.js
+    ├── index.js
+    └── package.json
 ```
 
-## Prerequisites
+## Setup and Installation
 
-- A supported Node.js version with built-in `fetch` (Node.js 18 or later).
-- MongoDB for backend API use.
+### Prerequisites
+
+- Node.js 18 or later.
 - npm.
+- MongoDB local installation or MongoDB Atlas account.
+- Git.
 
-Install dependencies from the repository root:
+### 1. Clone the Repository
 
 ```bash
-npm.cmd --prefix Backend install
-npm.cmd --prefix Frontend install
-npm.cmd --prefix demo-server install
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd APITrace
 ```
 
-The SDK file currently has no separate dependencies to install.
+### 2. Install Dependencies
 
-## Environment configuration
+```bash
+npm --prefix Backend install
+npm --prefix Frontend install
+npm --prefix demo-server install
+```
 
-Create `Backend/.env` with values for your own environment:
+### 3. Configure Backend Environment Variables
 
-```dotenv
+Create a `.env` file inside the `Backend` folder.
+
+```env
 PORT=5000
-MONGODB_URI=mongodb://127.0.0.1:27017/tracelite
-JWT_SECRET=replace_with_a_long_random_secret
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_secure_random_secret
 ```
 
-The frontend optionally reads its backend origin from `Frontend/.env`:
+Use your own MongoDB connection string and a strong JWT secret.
 
-```dotenv
-VITE_API_BASE_URL=http://localhost:5000
+### 4. Configure Frontend Environment Variables
+
+Create a `.env` file inside the `Frontend` folder.
+
+```env
+VITE_API_BASE_URL=http://localhost:5000/api
 ```
 
-For the demo application, create `demo-server/.env`:
+For production, configure the frontend environment variable with the deployed backend API URL.
 
-```dotenv
+### 5. Start the Backend
+
+```bash
+npm --prefix Backend run dev
+```
+
+The backend runs on port 5000 by default.
+
+### 6. Start the Frontend
+
+Open another terminal:
+
+```bash
+npm --prefix Frontend run dev
+```
+
+Open the local URL printed by Vite.
+
+## Running the Demo Application
+
+The repository includes a separate Express demo server for generating sample API traffic.
+
+Create a `.env` file inside `demo-server`:
+
+```env
 PORT=3001
 TRACE_LITE_API_KEY=your_project_api_key
 TRACE_LITE_INGESTION_URL=http://localhost:5000/api/metrics/ingest
 ```
 
-Use your actual API key and deployed backend URL outside local development. Do not commit `.env` files, API keys, passwords, database credentials, or JWT secrets. Keep project API keys secret. They are returned only during project creation or regeneration; the backend stores only a SHA-256 hash and cannot return an old raw key.
+Create a monitoring project in TraceLite and use the generated project API key.
 
-## Run TraceLite locally
-
-Start MongoDB, then start the backend:
+Start the demo server:
 
 ```bash
-npm.cmd --prefix Backend run dev
+npm --prefix demo-server run dev
 ```
 
-Start the frontend in another terminal:
+The demo application includes sample endpoints:
 
-```bash
-npm.cmd --prefix Frontend run dev
-```
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/users` | Retrieve users |
+| GET | `/api/users/:id` | Retrieve a user |
+| POST | `/api/users` | Create a user |
+| GET | `/api/slow` | Simulate a slow API response |
+| GET | `/api/error` | Simulate an API error |
 
-The Vite development server prints its local URL. The backend defaults to port `5000` and provides `GET /api/health`.
+Make requests to these endpoints and check the TraceLite dashboard for the recorded metrics.
 
-## Run the demo server
+## Integrating the SDK into an External Express Application
 
-Create a TraceLite project in the dashboard and copy its one-time API key into `demo-server/.env`. With the backend and MongoDB running, start the demo:
+The TraceLite SDK is currently provided as a local JavaScript file and has not yet been published as an npm package.
 
-```bash
-npm.cmd --prefix demo-server run dev
-```
+Copy `SDK/expressMonitor.js` into your Express application.
 
-The demo defaults to port `3001` and includes:
-
-- `GET /api/users`
-- `GET /api/users/:id`
-- `POST /api/users`
-- `GET /api/slow`
-- `GET /api/error`
-
-Requests handled by the monitoring middleware are sent asynchronously to the configured TraceLite ingestion endpoint. The middleware must be installed before application routes.
-
-## Integrate the available local SDK file
-
-The SDK is currently provided as a local file, not as a published npm package. Copy `SDK/expressMonitor.js` from this project into your Express application, for example:
+Example project structure:
 
 ```text
 my-express-app/
@@ -125,22 +252,16 @@ my-express-app/
 └── .env
 ```
 
-Configure the project key and the deployed TraceLite backend ingestion URL in the Express application's `.env`:
+Configure the environment variables:
 
-```dotenv
+```env
 TRACE_LITE_API_KEY=your_project_api_key
-TRACE_LITE_INGESTION_URL=https://your-tracelite-backend.com/api/metrics/ingest
+TRACE_LITE_INGESTION_URL=https://tracelite-backend-lecd.onrender.com/api/metrics/ingest
 ```
 
-For a local TraceLite backend, the ingestion URL is:
+For the CommonJS version of the SDK, register the middleware before your application routes:
 
-```dotenv
-TRACE_LITE_INGESTION_URL=http://localhost:5000/api/metrics/ingest
-```
-
-Install `express` and `dotenv` in the Express application if they are not already dependencies, then register the middleware before routes:
-
-```js
+```javascript
 require('dotenv').config();
 
 const express = require('express');
@@ -149,6 +270,7 @@ const { monitor } = require('./SDK/expressMonitor');
 const app = express();
 
 app.use(express.json());
+
 app.use(
   monitor({
     apiKey: process.env.TRACE_LITE_API_KEY,
@@ -156,69 +278,152 @@ app.use(
   })
 );
 
-// Register application routes after the TraceLite middleware.
+// Register application routes after the middleware.
 
 app.listen(3000, () => {
   console.log('Application running on port 3000');
 });
 ```
 
-The `monitor` middleware observes Express routes and asynchronously reports method, route template, status code, response time, and timestamp. Only requests handled after the middleware is registered and successfully reported to the backend appear in TraceLite. A reporting/network failure does not alter the original response; the current SDK intentionally suppresses reporting failures.
+The middleware captures requests handled by registered Express routes and asynchronously reports their metrics to TraceLite.
 
-### npm installation (coming soon)
+Only requests passing through the middleware and successfully reported to the backend appear in the dashboard.
 
-The TraceLite npm package has not been published. `npm install tracelite-sdk` and `require('tracelite-sdk')` are planned examples only; package naming and installation details may change before release. Use the local SDK file above for now.
+**Note:** The SDK is not currently available through `npm install tracelite-sdk`. Use the local SDK file for integration.
 
-## API overview
+## API Overview
 
-Backend API defaults to `http://localhost:5000`. Authenticated project and analytics calls use `Authorization: Bearer <JWT>`. Metric ingestion uses `x-api-key: <project API key>`.
+The backend exposes the following APIs:
 
-| Method | Path | Purpose |
+| Method | Endpoint | Purpose |
 |---|---|---|
-| `GET` | `/api/health` | Backend health response |
-| `POST` | `/api/auth/register` | Register with name, email, and password |
-| `POST` | `/api/auth/login` | Authenticate and receive a JWT |
-| `GET` | `/api/auth/me` | Get the authenticated user's account |
-| `GET`, `POST` | `/api/projects` | List owned projects or create a project |
-| `GET`, `DELETE` | `/api/projects/:id` | Read or delete an owned project |
-| `POST` | `/api/projects/:id/regenerate-key` | Replace a project's API key |
-| `POST` | `/api/metrics/ingest` | Ingest a metric using a project API key |
-| `GET` | `/api/analytics/:projectId/overview` | Project request summary |
-| `GET` | `/api/analytics/:projectId/endpoints` | Endpoint/method aggregates |
-| `GET` | `/api/analytics/:projectId/errors?page=1&limit=20` | Paginated failed requests |
-| `GET` | `/api/analytics/:projectId/timeline?period=24h` | Request timeline for `24h`, `7d`, or `30d` |
+| GET | `/api/health` | Backend health check |
+| POST | `/api/auth/register` | Register a user |
+| POST | `/api/auth/login` | User login |
+| GET | `/api/auth/me` | Retrieve authenticated user |
+| GET, POST | `/api/projects` | List and create projects |
+| GET, DELETE | `/api/projects/:id` | Retrieve and delete projects |
+| POST | `/api/projects/:id/regenerate-key` | Regenerate project API key |
+| POST | `/api/metrics/ingest` | Receive SDK metrics |
+| GET | `/api/analytics/:projectId/overview` | Project overview |
+| GET | `/api/analytics/:projectId/endpoints` | Endpoint analytics |
+| GET | `/api/analytics/:projectId/errors` | Paginated API errors |
+| GET | `/api/analytics/:projectId/timeline` | Request timeline |
 
-Registration requires a password of at least eight characters. Metric ingestion validates method, endpoint, HTTP status code, non-negative response time, and optional ISO timestamp. Project and analytics access is scoped to the authenticated owner. API keys are project-specific.
+Authenticated project and analytics APIs require a JWT access token. Metric ingestion requires the project's API key through the `x-api-key` header.
 
-## Verification
+## Testing and Verification
 
-List backend scripts:
+The application was developed and verified using the following approaches:
 
-```bash
-npm.cmd --prefix Backend run
-```
+- Tested authentication and project management APIs using Postman.
+- Checked database connectivity and data persistence.
+- Integrated the SDK into an external Express application.
+- Generated successful and failed API requests to verify metric reporting.
+- Used browser developer tools and server logs to debug integration issues.
+- Ran frontend lint and production build checks.
+- Used the Node.js verification script for SDK and supported backend checks.
 
-Run the isolated API/SDK verification harness:
-
-```bash
-node Backend\test\verify-e2e.js
-```
-
-It runs SDK-only checks without MongoDB. Full API, database, and demo-server checks run only if `Backend/.env` (or the process environment) points to a loopback MongoDB URI; they use a randomly named disposable database and drop it after execution. It will refuse remote MongoDB targets. The existing backend and demo-server `test` scripts are placeholders, not real test suites.
-
-Run frontend quality checks:
+Run the available checks:
 
 ```bash
-npm.cmd --prefix Frontend run lint
-npm.cmd --prefix Frontend run build
+node Backend/test/verify-e2e.js
 ```
 
-## Current limitations
+```bash
+npm --prefix Frontend run lint
+npm --prefix Frontend run build
+```
 
-- The SDK is a local CommonJS file; the npm package has not been published.
-- Deployment URLs, hosting, and production configuration are environment-specific and are not provided here.
-- The SDK records routed requests with an Express route template; requests without a matched route template are not recorded.
-- SDK reporting is asynchronous and reporting failures are intentionally swallowed so they do not break application responses. Check backend reachability and credentials if metrics do not appear.
-- Project deletion removes the project document but does not cascade-delete its metrics. Analytics endpoints still require an existing owned project, so retained metrics are not available through that deleted project's analytics routes.
-- Error analytics return a combined paginated total and do not provide global 4xx/5xx totals or server-side method filters.
-- No browser automation suite is currently configured. Frontend behavior must also be manually checked in a browser.
+The verification script supports isolated SDK checks. Database-dependent checks require the configured local test database, as described in the script.
+
+## Screenshots and Demonstration
+
+Add screenshots of the actual running application in a `screenshots` folder.
+
+Suggested screenshots:
+
+1. Login and registration page.
+2. Main dashboard showing API request statistics.
+3. Project management page.
+4. Endpoint analytics.
+5. API error monitoring.
+6. Recent API activity.
+7. External Express application integrated with the TraceLite SDK.
+
+Example:
+
+```text
+screenshots/
+├── login.png
+├── dashboard.png
+├── projects.png
+├── endpoint-analytics.png
+├── errors.png
+└── recent-activity.png
+```
+
+Embed screenshots in this README after adding the corresponding image files:
+
+```markdown
+![TraceLite Dashboard](screenshots/dashboard.png)
+```
+
+**Live demonstration:** Add your deployed frontend URL here after deployment.
+
+## AI Development Experience – Code0
+
+Code0 was used as an AI-assisted development tool during the development of TraceLite. It helped with understanding the application structure, implementing features, generating and improving code, debugging integration issues and supporting testing.
+
+I reviewed the suggested code changes, made implementation decisions and independently verified functionality using Postman, database checks, browser developer tools and build commands.
+
+### Specific Development Activities
+
+**1. Backend API and Project Management Development**
+
+- Used Code0 to assist with implementing authentication and project management APIs.
+- It helped structure controllers, routes and backend logic.
+- Independently verified registration, login, project creation, listing and other project operations using Postman.
+- **Outcome:** Implemented the core authentication and project management functionality.
+
+**2. MongoDB Integration**
+
+- Used Code0 to assist with Mongoose model development and database integration.
+- It helped identify and resolve database configuration and connection issues.
+- Independently checked database connectivity and verified API operations and stored records.
+- **Outcome:** Integrated MongoDB for users, projects and monitoring metrics.
+
+**3. SDK Development and External Application Integration**
+
+- Used Code0 to assist with developing the Express monitoring middleware and connecting it to the metric ingestion API.
+- It helped debug environment configuration and integration issues in an independent MERN e-commerce application.
+- Independently generated API requests and checked whether successful and failed requests were reported to TraceLite.
+- **Outcome:** Implemented the workflow for monitoring APIs in an external Express application.
+
+**4. Frontend Dashboard and Analytics**
+
+- Used Code0 to assist with React components, dashboard features and API integration.
+- It helped connect frontend pages to the backend analytics endpoints.
+- Independently checked API responses and verified dashboard data against backend results.
+- **Outcome:** Developed the monitoring dashboard and analytics views.
+
+**5. Debugging, Refactoring and Testing**
+
+- Used Code0 to assist with diagnosing frontend and backend errors, improving code organization and resolving integration issues.
+- Independently inspected browser console output, server logs and Postman responses, and ran available lint and build checks.
+- **Outcome:** Improved application reliability and resolved development and integration issues.
+
+## Current Limitations
+
+- The SDK is provided as a local JavaScript file and is not yet published as an npm package.
+- The SDK currently supports Express applications.
+- Requests without a matched Express route template are not recorded.
+- SDK reporting is asynchronous, and reporting failures are intentionally suppressed so they do not affect the original application response.
+- Advanced alerting integrations and broader monitoring capabilities are not currently included.
+
+## Security Notes
+
+- Never commit `.env` files or production secrets.
+- Do not share project API keys, database credentials or JWT secrets.
+- Keep project API keys private.
+- Configure production environment variables through the hosting provider.
