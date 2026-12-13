@@ -6,7 +6,7 @@ Developers can create monitoring projects, integrate the TraceLite SDK into thei
 
 ## Live Demo
 
-- **Frontend:** [Add your Vercel deployment URL]
+- **Frontend:** https://api-trace-nine.vercel.app
 - **Backend:** https://tracelite-backend-lecd.onrender.com
 - **Backend Health Check:** https://tracelite-backend-lecd.onrender.com/api/health
 - **GitHub Repository:** [Add your public repository URL]
