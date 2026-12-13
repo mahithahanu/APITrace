@@ -100,7 +100,7 @@ function LoginPage() {
     setError('')
     setLoading(true)
     try {
-      const { data } = await api.post('/api/auth/login', values)
+      const { data } = await api.post('/auth/login', values)
       login(data.token, data.user)
       navigate('/dashboard', { replace: true })
     } catch (requestError) {
@@ -179,13 +179,13 @@ function RegisterPage() {
 
     setLoading(true)
     try {
-      await api.post('/api/auth/register', {
+      await api.post('/auth/register', {
         name: values.name,
         email: values.email,
         password: values.password,
       })
       setSuccess('Account created successfully. Signing you in...')
-      const { data } = await api.post('/api/auth/login', {
+      const { data } = await api.post('/auth/login', {
         email: values.email,
         password: values.password,
       })
