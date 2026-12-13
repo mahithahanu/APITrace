@@ -170,8 +170,9 @@ Create a `.env` file inside the `Backend` folder.
 
 ```env
 PORT=5000
-MONGODB_URI=your_mongodb_connection_string
-JWT_SECRET=your_secure_random_secret
+DBPASSWORD = WSbndVuttixQgJqw
+MONGODB_URI=mongodb+srv://chikkalamahitha40319:WSbndVuttixQgJqw@cluster0.bq4xn.mongodb.net/ApiTrace
+JWT_SECRET=XpETDdaGLzRZhTPGnZiBbdQfszwhDDGq
 ```
 
 Use your own MongoDB connection string and a strong JWT secret.
@@ -181,7 +182,7 @@ Use your own MongoDB connection string and a strong JWT secret.
 Create a `.env` file inside the `Frontend` folder.
 
 ```env
-VITE_API_BASE_URL=http://localhost:5000/api
+VITE_API_BASE_URL=https://tracelite-backend-lecd.onrender.com/api
 ```
 
 For production, configure the frontend environment variable with the deployed backend API URL.
@@ -337,10 +338,6 @@ npm --prefix Frontend run build
 
 The verification script supports isolated SDK checks. Database-dependent checks require the configured local test database, as described in the script.
 
-## Screenshots and Demonstration
-
-Add screenshots of the actual running application in a `screenshots` folder.
-
 Suggested screenshots:
 
 1. Login and registration page.
@@ -362,14 +359,6 @@ screenshots/
 ├── errors.png
 └── recent-activity.png
 ```
-
-Embed screenshots in this README after adding the corresponding image files:
-
-```markdown
-![TraceLite Dashboard](screenshots/dashboard.png)
-```
-
-**Live demonstration:** Add your deployed frontend URL here after deployment.
 
 ## AI Development Experience – Code0
 
